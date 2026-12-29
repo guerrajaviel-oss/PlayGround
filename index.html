@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Whisperwind Vale</title>
+  <style>
+    :html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#07111a;font-family:Georgia,"Times New Roman",serif;}
+    canvas{display:block}
+    #hud{position:fixed;inset:0;pointer-events:none;color:#f7edc8;text-shadow:0 2px 3px #000}
+    #topbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(540px,54vw);text-align:center}
+    #zoneName{font-size:18px;letter-spacing:3px;color:#e7d69a}
+    #questLine{margin-top:4px;font-size:13px;color:#fff5b5}
+    #vitals{position:absolute;left:22px;bottom:30px;width:260px}
+    .portrait{position:absolute;left:0;bottom:0;width:86px;height:86px;border-radius:50%;border:3px solid #6b5a38;background:radial-gradient(circle at 50 35%,#d8b07a 0 12%,#4d7a62 13% 20%,#18262a 21% 46%,#9a7b4a 47% 52%,#26352d 53%);box-shadow:0 0 0 2px #18150e,0 4px 18px #000}
+    .portrait:after{content:"";position:absolute;left:25px;top:20px;width:35px;height:48px;border-radius:45% 45% 55% 55%;background:#be9061;clip-path:polygon(15% 0,85% 0,100% 80%,75% 100%,25% 100%,0 80%)}
+    .bars{position:absolute;left:72px;bottom:14px;width:188px}
+    .bar{height:20px;margin:5px 0;border:2px solid #16130e;border-radius:10px;background:#1b1b18;overflow:hidden;box-shadow:0 2px 5px #000}
+    .bar>div{height:100%;transition:width .25s}.bar span{position:absolute;margin-left:8px;line-height:20px;font:13px Georgia;color:white;text-shadow:0 1px 2px #000}
+    #hpFill{background:linear-gradient(#d94d4d,#7e1717)}#xpFill{background:linear-gradient(#70aee7,#234e87)}
+    #playerName{position:absolute;left:82px;bottom:71px;font-size:14px;color:#fff;font-weight:bold}
+    #level{position:absolute;left:18px;bottom:-2px;width:38px;height:38px;border-radius:50%;border:2px solid #8d793d;background:#202319;text-align:center;line-height:38px;font-size:15px}
+    #minimapWrap{position:absolute;right:20px;top:20px;width:178px;height:178px;border-radius:50%;border:4px solid #5a4b31;box-shadow:0 0 0 2px #17140d,0 4px 18px #000;overflow:hidden;background:#556b46}
+    #minimap{width:100%;height:100%}
+    #compass{position:absolute;width:100%;top:-12px;text-align:center;font-size:12px;color:#e7d69a}
+    #actionbar{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto}
+    .spell{position:relative;width:54px;height:54px;border:2px solid #4d4635;border-radius:7px;background:linear-gradient(145deg,#27485a,#111923);box-shadow:0 3px 8px #000;color:white;font-size:24px;text-align:center;line-height:54px;cursor:pointer}
+    .spell.hot{background:linear-gradient(145deg,#b58a39,#4c3115)}
+    .spell.cool:after{content:"";position:absolute;inset:0;border-radius:5px;background:rgba(0,0,0,.55)}
+    .spell kbd{position:absolute;right:4px;bottom:1px;font:11px monospace;color:#fff;text-shadow:0 1px 2px #000}
+    #toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);font-size:17px;color:#ffe78a;text-align:center;opacity:0;transition:opacity .3s}
+    #crosshair{position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);border:1px solid rgba(255,255,220,.7);border-radius:50%;display:none}
+    #targetPanel{position:absolute;top:88px;left:22px;width:220px;display:none}
+    #targetName{font-size:15px;margin-bottom:4px}#targetBar{height:16px;border:2px solid #17130d;border-radius:8px;background:#251414;overflow:hidden}#targetHp{height:100%;width:100%;background:linear-gradient(#d95a54,#7e1717)}
+    #controls{position:absolute;right:30px;bottom:22px;width:180px;color:#cfc29a;font-size:11px;text-align:right;line-height:18px}
+    #questTracker{position:absolute;right:22px;top:215px;width:220px;text-align:right;color:#e9dfbd;font-size:13px}
+    #questTracker b{color:#f1ce64}
+    #touchMove,#touchLook{display:none}
+    #start{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 55%,rgba(75,114,72,.32),rgba(5,12,16,.92) 60%),linear-gradient(#182b2a,#080d10);display:flex;align-items:center;justify-content:center;color:#efe4b7;text-align:center}
+    #startCard{border:1px solid #7d7046;background:rgba(7,14,13,.72);padding:38px 58px;box-shadow:0 20px 60px #000}
+    #start h1{font-size:46px;margin:0;color:#f2d98d;text-shadow:0 3px 8px #000;letter-spacing:4px}#start p{color:#c7c0a2}#enter{margin-top:18px;border:1px solid #a28b4f;background:linear-gradient(#b19a5c,#69552e);color:#fff8dc;padding:12px 34px;font:18px Georgia;cursor:pointer}
+    @media(max-width:800px),(pointer:coarse){#vitals{transform:scale(.82);transform-origin:bottom left;left:8px;bottom:8px}#minimapWrap{width:128px;height:128px;right:8px;top:8px}#questTracker{right:8px;top:147px;font-size:11px}#controls{display:none}#actionbar{bottom:8px;transform:translateX(-50%) scale(.78);transform-origin:bottom center}.spell{width:50px;height:50px}#topbar{top:8px}#zoneName{font-size:14px}#questLine{font-size:11px}#targetPanel{top:70px;left:8px}.touch #touchMove,.touch #touchLook{display:block}#touchMove{position:absolute;left:18px;bottom:116px;width:92px;height:92px;border:1px solid rgba(255,255,255,.18);border-radius:50%;pointer-events:auto}.stick{position:absolute;left:31px;top:31px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22)}#touchLook{position:absolute;right:18px;bottom:116px;width:92px;height:92px;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:auto}.touchlook{position:absolute;right:28px;bottom:28px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12)}}
+  </style>
+</head>
+<body>
+<div id="start"><div id="startCard"><h1>WHISPERWIND VALE</h1><p>A living wilderness awaits</p><button id="enter">Enter the Vale</button></div></div>
+<div id="hud">
+  <div id="topbar"><div id="zoneName">WHISPERWIND VALE</div><div id="questLine">Explore the ancient valley</div></div>
+  <div id="vitals"><div class="portrait"></div><div id="playerName">Aelar Windrunner</div><div class="bars"><div class="bar"><div id="hpFill" style="width:100%"></div><span id="hpText">120 / 120</span></div><div class="bar"><div id="xpFill" style="width:12%"></div></div></div><div id="level">12</div></div>
+  <div id="targetPanel"><div id="targetName"></div><div id="targetBar"><div id="targetHp"></div></div></div>
+  <div id="minimapWrap"><canvas id="minimap" width="178" height="178"></canvas><div id="compass">N</div></div>
+  <div id="questTracker"><b>Quests</b><div id="q1">[?] Gather 0/8 Moonleaf</div><div id="q2">[ ] Hunters in the Pines 0/5</div></div>
+  <div id="actionbar"><div class="spell hot" data-slot="1">⚔<kbd>1</kbd></div><div class="spell hot" data-slot="2">➹<kbd>2</kbd></div><div class="spell" data-slot="3">✦<kbd>3</kbd></div><div class="spell" data-slot="4">❈<kbd>4</kbd></div><div class="spell" data-slot="5">♥<kbd>5</kbd></div></div>
+  <div id="toast"></div><div id="crosshair"></div>
+  <div id="controls">WASD Move · Mouse Look<br>1 Strike · 2 Arrow · 3 Flame · 4 Frost · 5 Heal</div>
+  <div id="touchMove"><div class="stick"></div></div><div id="touchLook"><div class="touchlook"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),hud=$('#hud');
+if(matchMedia('(pointer:coarse)').matches)hud.classList.add('touch');
+let scene,camera,renderer,clock,started=false;
+let player={x:0,z:18,rot:0,hp:120,maxHp:120,level:12,xp:12,moon:0,kill:0,invuln:0};
+let keys={},enemies=[],plants=[],projectiles=[],effects=[],npcs=[];
+let target=null,cooldowns={},pointerLocked=false;
+init();
+function init(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x91aab2);scene.fog=new THREE.FogExp2(0x91aab2,.009);
+ camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,700);camera.position.set(0,8,26);
+ renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(renderer.domElement);
+ clock=new THREE.Clock();buildWorld();
+ window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ $('#enter').onclick=()=>{started=true;$('#start').style.display='none';if(!matchMedia('(pointer:coarse)').matches)renderer.domElement.requestPointerLock?.()};
+ document.addEventListener('pointerlockchange',()=>pointerLocked=!!document.pointerLockElement);
+ document.addEventListener('mousemove',e=>{if(pointerLocked){player.rot-=e.movementX*.0025;camera.rotation.y=player.rot}});
+ renderer.domElement.addEventListener('click',()=>{if(started&&!pointerLocked&&!matchMedia('(pointer:coarse)').matches)renderer.domElement.requestPointerLock?.()});
+ window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;var n=+e.key;if(n>=1&&n<=5)cast(n)});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+ document.querySelectorAll('.spell').forEach(b=>b.onclick=()=>cast(+b.dataset.slot));
+ setupTouch();animate();
+}
+function mat(c,rough=1){return new THREE.MeshStandardMaterial({color:c,roughness:rough})}
+function box(w,h,d,c){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.castShadow=m.receiveShadow=true;return m}
+function cyl(rt,rb,h,c,seg=8){let m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat(c));m.castShadow=m.receiveShadow=true;return m}
+function buildWorld(){
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260,40,40),mat(0x4f7441));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ // rolling terrain
+ for(let i=0;i<800;i++){let x=(Math.random()-.5)*235,z=(Math.random()-.5)*235;if(Math.abs(x)<12&&Math.abs(z-18)<12)continue;let g=cyl(.12,.18,.55+Math.random()*1.1,Math.random()>.5?0x2d5b35:0x3d6b3e,5);g.position.set(x,.3,z);g.rotation.z=(Math.random()-.5)*.15;scene.add(g)}
+ // mountains/ridges
+ for(let i=0;i<20;i++){let side=i<10?-1:1,angle=(i%10)/9*Math.PI*2;let x=side*(75+Math.random()*25),z=(Math.random()*-1+.5)*150;let rock=cyl(18+Math.random()*12,25+Math.random()*15,35+Math.random()*25,0x66705e,7);rock.position.set(x,15,z);rock.rotation.y=Math.random();scene.add(rock)}
+ // river
+ for(let z=-115;z<115;z+=5){let x=42+Math.sin(z*.035)*8;let river=cyl(5.5,5.5,.25,0x4d9a9a,8);river.rotation.x=Math.PI/2;river.position.set(x,.14,z);river.scale.z=.5;scene.add(river)}
+ // village road
+ for(let z=-105;z<105;z+=6){let x=-Math.sin(z*.018)*3;let p=cyl(2.2,2.4,.08,0x9b8a62,10);p.rotation.x=Math.PI/2;p.position.set(x,.09,z);scene.add(p)}
+ // sun
+ let sun=new THREE.DirectionalLight(0xffe7b0,1.15);sun.position.set(-60,90,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=sun.shadow.camera.bottom=-100;sun.shadow.camera.right=sun.shadow.camera.top=100;scene.add(sun);scene.add(new THREE.HemisphereLight(0xadcbe0,0x4a5533,.65));
+ // village buildings
+ [-20,-5,10].forEach((z,i)=>{buildHouse(i%2?-18:18,z,i%2?1:-1)});buildTower(-26,-25);buildTower(28,-40);
+ // trees
+ for(let i=0;i<75;i++){let x=(Math.random()-.5)*220,z=(Math.random()-.5)*220;if(Math.abs(x)<25&&Math.abs(z)<25)continue;if(Math.abs(x-42)<12)continue;scene.add(makeTree(x,z,1+Math.random()*.45))}
+ // NPCs
+ npc(-10,12,'Elowen','Ranger');npc(8,7,'Tharion','Guardian');npc(-3,-6,'Mira','Alchemist');
+ // enemies
+ for(let i=0;i<12;i++){let x=(Math.random()-.5)*170,z=(Math.random()-.5)*170;if(Math.hypot(x,z)<25)z+=35;makeEnemy(x,z,i%3==0?'Wolf':'Gnoll')}
+ // plants
+ for(let i=0;i<24;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*150;let p=makePlant(x,z);plants.push(p)}
+}
+function makeTree(x,z,s=1){let g=new THREE.Group();let trunk=cyl(.65,.9,5,0x625136,7);trunk.position.y=2.5;g.add(trunk);for(let j=0;j<3;j++){let c=cyl(0,3.5-j*.55,5, j==0?0x1d5635:j==1?0x2c6a40:0x3e7b48,7);c.position.y=5+j*2.2;g.add(c)}g.position.set(x,0,z);g.scale.setScalar(s);g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});return g}
+function buildHouse(x,z,side){let g=new THREE.Group();let base=box(12,6,10,0x8a7958);base.position.y=3;g.add(base);let roof=cyl(0,8,5,0x493a2b,4);roof.position.set(0,7.5,0);roof.scale.z=.8;roof.rotation.y=Math.PI/4;g.add(roof);let door=box(2.2,4,.2,0x3b2a1d);door.position.set(0,2.1,5.1);g.add(door);g.position.set(x,0,z);g.rotation.y=side<0?.35:-.35;scene.add(g)}
+function buildTower(x,z){let g=new THREE.Group();let base=cyl(5,6,14,0x77715f,8);base.position.y=7;g.add(base);let roof=cyl(0,7,6,0x4a4a42,8);roof.position.y=16;g.add(roof);g.position.set(x,0,z);scene.add(g)}
+function npc(x,z,name,role){let g=makeHumanoid(0x4a7455,0x8e6948);g.position.set(x,0,z);g.userData={npc:true,name,role};g.traverse(o=>o.userData.npc=true);scene.add(g);npcs.push(g)}
+function makeHumanoid(body=0x754b3b,skin=0xb98a63){let g=new THREE.Group();let torso=box(2,3,1.2,body);torso.position.y=4;g.add(torso);let head=cyl(.7,.8,1.4,skin,8);head.position.y=6.4;g.add(head);[-1,1].forEach(s=>{let arm=cyl(.25,.3,2.7,skin,6);arm.position.set(s*1.35,4.1,0);arm.rotation.z=s*.12;g.add(arm);let leg=cyl(.35,.42,2.8,0x3a342e,6);leg.position.set(s*.55,1.3,0);g.add(leg)});g.traverse(o=>o.castShadow=o.receiveShadow=true);return g}
+function makeEnemy(x,z,type){let g=type=='Wolf'?makeWolf():makeGnoll();g.position.set(x,0,z);g.userData={enemy:true,type,hp:type=='Wolf'?55:75,maxHp:type=='Wolf'?55:75,homeX:x,homeZ:z,alive:true,hit:0,pace:Math.random()*6};scene.add(g);enemies.push(g)}
+function makeWolf(){let g=new THREE.Group();let body=cyl(.9,.9,3.2,0x776f62,7);body.rotation.x=Math.PI/2;body.position.y=1.8;g.add(body);let head=cyl(.65,.85,1.3,0x8a8171,7);head.position.set(0,2.2,1.8);head.rotation.x=Math.PI/2;g.add(head);[-.7,.7].forEach(s=>[-1,1].forEach(t=>{let leg=cyl(.18,.22,1.7,0x5e594f,6);leg.position.set(s,1,t*1);g.add(leg)}));g.traverse(o=>o.castShadow=true);return g}
+function makeGnoll(){let g=makeHumanoid(0x6a4f28,0x776f48);let cloak=cyl(0,1.6,3.4,0x4c3820,6);cloak.position.set(0,4,.2);g.add(cloak);g.scale.setScalar(.85);return g}
+function makePlant(x,z){let g=new THREE.Group();for(let i=0;i<4;i++){let l=cyl(.04,.12,.9,0x78a95f,5);l.position.set((Math.random()-.5)*.7,.45,(Math.random()-.5)*.7);l.rotation.z=(Math.random()-.5)*.8;l.rotation.x=(Math.random()-.5)*.8;g.add(l)}let bloom=cyl(.18,.04,.25,0x78d5e3,6);bloom.position.y=.95;g.add(bloom);g.position.set(x,0,z);g.userData={plant:true,taken:false};scene.add(g);return g}
+function cast(slot){if(!started)return;let now=performance.now()/1000;if(cooldowns[slot]&&now<cooldowns[slot])return;cooldowns[slot]=now+(slot==3?1.2:slot==4?2:slot==5?5:.8);let el=document.querySelector(`[data-slot="${slot}"]`);el.classList.add('cool');setTimeout(()=>el.classList.remove('cool'),(cooldowns[slot]-now)*1000);
+ if(slot==5){if(player.hp<player.maxHp){player.hp=Math.min(player.maxHp,player.hp+28);toast('Healing touch');}}else if(slot==3||slot==4){launchSpell(slot)}else{let nearest=nearestEnemy(5);if(nearest&&slot==1)damageEnemy(nearest,slot==1?24:18);else if(slot==2){let n=nearestEnemy(55);if(n)shoot(n)}}
+}
+function launchSpell(slot){let dir=new THREE.Vector3(Math.sin(player.rot),0,-Math.cos(player.rot));let ball=new THREE.Mesh(new THREE.SphereGeometry(.28,8,8),mat(slot==3?0xff7a36:0x77cfff));ball.position.set(player.x,3.2,player.z);ball.userData={v:dir.multiplyScalar(slot==3?20:16),life:2,slot};scene.add(ball);projectiles.push(ball)}
+function shoot(n){let dir=n.position.clone().sub(new THREE.Vector3(player.x,0,player.z)).normalize();let a=new THREE.Mesh(new THREE.ConeGeometry(.12,.8,6),mat(0x5d3d20));a.position.set(player.x,3.2,player.z);a.rotation.x=Math.PI/2;a.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);a.userData={v:dir.multiplyScalar(24),life:2,target:n};scene.add(a);projectiles.push(a)}
+function damageEnemy(e,d){if(!e||!e.userData.alive)return;e.userData.hp-=d;e.userData.hit=.2;if(e.userData.hp<=0){e.userData.alive=false;e.visible=false;player.kill++;if(player.kill>=5)document.querySelector('#q2').textContent='[✓] Hunters in the Pines 5/5';toast(e.userData.type+' slain + XP');player.xp=Math.min(100,player.xp+13)}toast(e.userData.hp>0?'Hit '+d+'!':'Enemy defeated');target=e}
+function nearestEnemy(range){let best=null,bd=range;for(let e of enemies){if(!e.userData.alive)continue;let d=Math.hypot(e.position.x-player.x,e.position.z-player.z);if(d<bd){bd=d;best=e}}return best}
+function setupTouch(){let mx=0,mz=0,touchMove=$('#touchMove'),stick=$('.stick');touchMove.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});touchMove.addEventListener('touchmove',e=>{e.preventDefault();let r=touchMove.getBoundingClientRect();let t=e.touches[0],bx=r.left+r.width/2,by=r.top+r.height/2;mx=(t.clientX-bx)/46;mz=(t.clientY-by)/46;mx=Math.max(-1,Math.min(1,mx));mz=Math.max(-1,Math.min(1,mz));stick.style.transform=`translate(${mx*20}px,${mz*20}px)`},{passive:false});touchMove.addEventListener('touchend',()=>{mx=mz=0;stick.style.transform=''});
+ let last=null;$('#touchLook').addEventListener('touchstart',e=>{last=e.touches[0]},{passive:true});$('#touchLook').addEventListener('touchmove',e=>{e.preventDefault();let t=e.touches[0];if(last){player.rot-=((t.clientX-last.clientX)*.012)}last=t},{passive:false});hud._touch={get mx(){return mx},get mz(){return mz}}}
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.05);update(dt);renderer.render(scene,camera)}
+function update(dt){if(started){let f=((keys['w']||keys['arrowup'])?1:0)-((keys['s']||keys['arrowdown'])?1:0);let r=((keys['d']||keys['arrowright'])?1:0)-((keys['a']||keys['arrowleft'])?1:0);
+ if(hud._touch){f-=hud._touch.mz;r+=hud._touch.mx}
+ let sin=Math.sin(player.rot),cos=Math.cos(player.rot);let speed=keys['shift']?14:9;player.x+=(sin*f+cos*r)*speed*dt;player.z+=(-cos*f+sin*r)*speed*dt;player.x=Math.max(-120,Math.min(120,player.x));player.z=Math.max(-120,Math.min(120,player.z));camera.rotation.set(.08,player.rot,0);camera.position.set(player.x,7.2,player.z+10);camera.lookAt(player.x+Math.sin(player.rot)*18,3,player.z-Math.cos(player.rot)*18);
+ }else camera.position.set(30*Math.sin(clock.elapsedTime*.08),7.2,30*Math.cos(clock.elapsedTime*.08)),camera.lookAt(0,3,0);
+ enemies.forEach(e=>{if(!e.userData.alive)return;let dx=player.x-e.position.x,dz=player.z-e.position.z,d=Math.hypot(dx,dz);if(d<18){let ux=dx/d,uz=dz/d;e.position.x+=ux*dt*2.3;e.position.z+=uz*dt*2.3;e.lookAt(player.x,0,player.z);if(d<2.2&&e.userData.hit<=0){player.hp-=4;e.userData.hit=.8}}e.userData.hit=Math.max(0,e.userData.hit-dt);e.userData.pace+=dt;if(d>=18){let hx=e.userData.homeX-e.position.x,hz=e.userData.homeZ-e.position.z;if(Math.hypot(hx,hz)>1){e.position.x+=hx*.15*dt;e.position.z+=hz*.15*dt}}});
+ for(let i=projectiles.length-1;i>=0;i--){let p=projectiles[i];p.position.addScaledVector(p.userData.v,dt);p.userData.life-=dt;let hit=false;if(p.userData.target&&p.position.distanceTo(p.userData.target.position)<1.8){damageEnemy(p.userData.target,18);hit=true}else for(let e of enemies){if(e.userData.alive&&p.position.distanceTo(e.position)<1.7){damageEnemy(e,p.userData.slot==4?32:26);hit=true;break}}if(hit||p.userData.life<=0){scene.remove(p);projectiles.splice(i,1)}}
+ plants.forEach(p=>{if(!p.userData.taken&&Math.hypot(p.position.x-player.x,p.position.z-player.z)<1.8){p.userData.taken=true;p.visible=false;player.moon++;document.querySelector('#q1').textContent=`[✓] Gather ${Math.min(player.moon,8)}/8 Moonleaf`;toast(player.moon>=8?'Moonleaf collected!':'Moonleaf gathered');}});
+ npcs.forEach(n=>n.lookAt(player.x,0,player.z));
+ if(target&&target.userData.alive){$('#targetPanel').style.display='block';$('#targetName').textContent=target.userData.type+' · level '+(target.userData.type=='Wolf'?11:12);$('#targetHp').style.width=(target.userData.hp/target.userData.maxHp*100)+'%';if(Math.hypot(target.position.x-player.x,target.position.z-player.z)>20){target=null}}else $('#targetPanel').style.display='none';
+ if(player.hp<=0){player.hp=player.maxHp;player.x=0;player.z=18;toast('You awaken at the vale shrine')}$('#hpFill').style.width=(player.hp/player.maxHp*100)+'%';$('#hpText').textContent=Math.ceil(player.hp)+' / '+player.maxHp;$('#xpFill').style.width=player.xp+'%';drawMini();
+}
+let toastTimer;function toast(s){let t=$('#toast');t.textContent=s;t.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.opacity=0,1800)}
+function drawMini(){let c=$('#minimap'),x=c.getContext('2d'),w=c.width;x.clearRect(0,0,w,w);let grad=x.createLinearGradient(0,0,w,w);grad.addColorStop(0,'#668851');grad.addColorStop(1,'#435e3b');x.fillStyle=grad;x.fillRect(0,0,w,w);x.strokeStyle='#416978';x.lineWidth=9;x.beginPath();x.moveTo(128,-10);x.bezierCurveTo(105,50,135,115,118,188);x.stroke();x.fillStyle='#9d8d68';for(let i=0;i<8;i++){x.beginPath();x.arc(55+(i*31)%120,35+(i*47)%110,3,0,7);x.fill()}x.save();x.translate(w/2,w/2);x.rotate(-player.rot);x.fillStyle='#f1dd7c';x.beginPath();x.moveTo(0,-8);x.lineTo(6,7);x.lineTo(0,4);x.lineTo(-6,7);x.closePath();x.fill();x.restore()}
+})();
+</script>
+</body>
+</html>
