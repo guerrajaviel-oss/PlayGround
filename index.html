@@ -39,11 +39,31 @@
     #start{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 55%,rgba(75,114,72,.32),rgba(5,12,16,.92) 60%),linear-gradient(#182b2a,#080d10);display:flex;align-items:center;justify-content:center;color:#efe4b7;text-align:center}
     #startCard{border:1px solid #7d7046;background:rgba(7,14,13,.72);padding:38px 58px;box-shadow:0 20px 60px #000}
     #start h1{font-size:46px;margin:0;color:#f2d98d;text-shadow:0 3px 8px #000;letter-spacing:4px}#start p{color:#c7c0a2}#enter{margin-top:18px;border:1px solid #a28b4f;background:linear-gradient(#b19a5c,#69552e);color:#fff8dc;padding:12px 34px;font:18px Georgia;cursor:pointer}
+    #start{overflow:auto;padding:18px;box-sizing:border-box}
+    #startCard{width:min(760px,94vw);max-height:94vh;overflow:auto;padding:clamp(18px,4vw,38px);box-sizing:border-box}
+    #start h1{font-size:clamp(28px,6vw,46px)}
+    .creator{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:20px auto 0;text-align:left;max-width:660px}
+    .creator label{display:block;color:#d9cda8;font-size:13px;letter-spacing:1px;margin-bottom:7px}
+    .creator input{width:100%;box-sizing:border-box;background:#111a18;border:1px solid #6d6242;color:#fff1c8;padding:11px;font:16px Georgia}
+    .choiceRow{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+    .choice{background:linear-gradient(#29352e,#131b19);border:1px solid #625a3c;color:#e8dfbf;padding:10px 7px;font:14px Georgia;cursor:pointer}
+    .choice small{display:block;color:#aaa68e;font-size:11px;margin-top:4px}
+    .choice.selected{border-color:#e5c56e;box-shadow:inset 0 0 14px #8d6d2f;color:#ffe99a}
+    #createHint{grid-column:1/-1;text-align:center;color:#bfb99e;font-size:12px;margin:0}
+    .appearance{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:12px 16px;border:1px solid #4f4935;background:linear-gradient(110deg,rgba(45,54,43,.65),rgba(12,18,17,.72));min-height:96px}
+    .previewHero{--skin:#b98a63;--hair:#493126;--robe:#4a7455;position:relative;flex:0 0 72px;height:86px;border:1px solid #79683f;background:radial-gradient(ellipse at 50% 38%,#49584c,#111815 72%);overflow:hidden}
+    .previewHead{position:absolute;left:24px;top:17px;width:24px;height:29px;border-radius:45% 45% 42% 42%;background:var(--skin);box-shadow:inset 0 -4px rgba(0,0,0,.18)}
+    .previewHair{position:absolute;z-index:1;left:22px;top:12px;width:28px;height:14px;border-radius:60% 60% 20% 20%;background:var(--hair);box-shadow:0 5px 0 -2px var(--hair)}
+    .previewBody{position:absolute;left:14px;top:45px;width:44px;height:50px;background:var(--robe);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);border-radius:8px 8px 0 0}
+    .appearanceOptions{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;flex:1}.appearanceOptions label{font-size:11px;margin:0 0 6px}
+    .swatches{display:flex;gap:8px}.swatch{width:23px;height:23px;border-radius:50%;border:2px solid #817552;background:var(--swatch);cursor:pointer}.swatch.selected{outline:2px solid #f2d98d;outline-offset:2px}
+    #previewDetails{display:flex;flex-direction:column;gap:4px;text-align:right;color:#eee0b6}#previewDetails span{font-size:13px;color:#e7cf83}#previewDetails small{font-size:11px;color:#a7a18c}
+    @media(max-width:540px){.creator{grid-template-columns:1fr;gap:10px}.choiceRow{grid-template-columns:repeat(2,1fr)}#startCard{padding:18px 14px}}
     @media(max-width:800px),(pointer:coarse){#vitals{transform:scale(.82);transform-origin:bottom left;left:8px;bottom:8px}#minimapWrap{width:128px;height:128px;right:8px;top:8px}#questTracker{right:8px;top:147px;font-size:11px}#controls{display:none}#actionbar{bottom:8px;transform:translateX(-50%) scale(.78);transform-origin:bottom center}.spell{width:50px;height:50px}#topbar{top:8px}#zoneName{font-size:14px}#questLine{font-size:11px}#targetPanel{top:70px;left:8px}.touch #touchMove,.touch #touchLook{display:block}#touchMove{position:absolute;left:18px;bottom:116px;width:92px;height:92px;border:1px solid rgba(255,255,255,.18);border-radius:50%;pointer-events:auto}.stick{position:absolute;left:31px;top:31px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22)}#touchLook{position:absolute;right:18px;bottom:116px;width:92px;height:92px;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:auto}.touchlook{position:absolute;right:28px;bottom:28px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12)}}
   </style>
 </head>
 <body>
-<div id="start"><div id="startCard"><h1>WHISPERWIND VALE</h1><p>A living wilderness awaits</p><button id="enter">Enter the Vale</button></div></div>
+<div id="start"><div id="startCard"><h1>WHISPERWIND VALE</h1><p>Choose your hero. A world of ancient realms awaits.</p><div class="creator"><div><label for="heroName">HERO NAME</label><input id="heroName" maxlength="18" value="Aelar Windrunner" /></div><div><label>ANCESTRY</label><div class="choiceRow" id="races"><button class="choice selected" data-value="Highborne">Highborne<small>Arcane heritage</small></button><button class="choice" data-value="Wildkin">Wildkin<small>Forest-born</small></button><button class="choice" data-value="Stonefolk">Stonefolk<small>Mountain forged</small></button><button class="choice" data-value="Tideborn">Tideborn<small>Isles wanderer</small></button></div></div><div><label>CALLING</label><div class="choiceRow" id="classes"><button class="choice selected" data-value="Warden">Warden<small>Balanced melee</small></button><button class="choice" data-value="Arcanist">Arcanist<small>Elemental magic</small></button><button class="choice" data-value="Ranger">Ranger<small>Ranged hunter</small></button><button class="choice" data-value="Cleric">Cleric<small>Healing light</small></button></div></div><div class="appearance"><div class="previewHero" id="heroPreview"><div class="previewHair"></div><div class="previewHead"></div><div class="previewBody"></div></div><div class="appearanceOptions"><div><label>HAIR TONE</label><div class="swatches" id="hairColors"><button class="swatch selected" aria-label="Chestnut" data-color="#493126" style="--swatch:#493126"></button><button class="swatch" aria-label="Silver" data-color="#c9c5b5" style="--swatch:#c9c5b5"></button><button class="swatch" aria-label="Copper" data-color="#a94e2d" style="--swatch:#a94e2d"></button><button class="swatch" aria-label="Gold" data-color="#d1ad58" style="--swatch:#d1ad58"></button></div></div><div id="previewDetails"><strong id="previewName">Aelar Windrunner</strong><span id="previewRaceClass">Highborne Warden</span><small>Hero preview</small></div></div></div><p id="createHint">WASD to travel · 1–5 abilities · Explore the wilds and challenge ancient guardians.</p></div><button id="enter">Begin Your Legend</button></div></div>
 <div id="hud">
   <div id="topbar"><div id="zoneName">WHISPERWIND VALE</div><div id="questLine">Explore the ancient valley</div></div>
   <div id="vitals"><div class="portrait"></div><div id="playerName">Aelar Windrunner</div><div class="bars"><div class="bar"><div id="hpFill" style="width:100%"></div><span id="hpText">120 / 120</span></div><div class="bar"><div id="xpFill" style="width:12%"></div></div></div><div id="level">12</div></div>
@@ -60,18 +80,23 @@
 (()=>{
 const $=s=>document.querySelector(s),hud=$('#hud');
 if(matchMedia('(pointer:coarse)').matches)hud.classList.add('touch');
-let scene,camera,renderer,clock,started=false;
-let player={x:0,z:18,rot:0,hp:120,maxHp:120,level:12,xp:12,moon:0,kill:0,invuln:0};
+let scene,camera,renderer,clock,started=false,heroMesh;
+let player={x:0,z:18,rot:0,hp:120,maxHp:120,level:12,xp:12,moon:0,kill:0,invuln:0,race:'Highborne',className:'Warden',name:'Aelar Windrunner'};
 let keys={},enemies=[],plants=[],projectiles=[],effects=[],npcs=[];
 let target=null,cooldowns={},pointerLocked=false;
 init();
 function init(){
- scene=new THREE.Scene();scene.background=new THREE.Color(0x91aab2);scene.fog=new THREE.FogExp2(0x91aab2,.009);
- camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,700);camera.position.set(0,8,26);
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x91aab2);scene.fog=new THREE.FogExp2(0x91aab2,.0015);
+ camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,2200);camera.position.set(0,8,26);
  renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(renderer.domElement);
  clock=new THREE.Clock();buildWorld();
+ heroMesh=makeHumanoid(0x4a7455,0xb98a63);heroMesh.position.set(player.x,0,player.z);scene.add(heroMesh);
+ ['races','classes'].forEach(id=>$('#'+id).addEventListener('click',e=>{let b=e.target.closest('.choice');if(!b)return;$('#'+id).querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));player[id==='races'?'race':'className']=b.dataset.value;updateCreatorPreview()}));
+ $('#hairColors').addEventListener('click',e=>{let b=e.target.closest('.swatch');if(!b)return;$('#hairColors').querySelectorAll('.swatch').forEach(x=>x.classList.toggle('selected',x===b));player.hair=b.dataset.color;updateCreatorPreview()});
+ $('#heroName').addEventListener('input',()=>updateCreatorPreview());
+ updateCreatorPreview();
  window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
- $('#enter').onclick=()=>{started=true;$('#start').style.display='none';if(!matchMedia('(pointer:coarse)').matches)renderer.domElement.requestPointerLock?.()};
+ $('#enter').onclick=()=>{player.name=$('#heroName').value.trim()||'Wanderer';$('#playerName').textContent=player.name;applyHero();started=true;$('#start').style.display='none';if(!matchMedia('(pointer:coarse)').matches)renderer.domElement.requestPointerLock?.()};
  document.addEventListener('pointerlockchange',()=>pointerLocked=!!document.pointerLockElement);
  document.addEventListener('mousemove',e=>{if(pointerLocked){player.rot-=e.movementX*.0025;camera.rotation.y=player.rot}});
  renderer.domElement.addEventListener('click',()=>{if(started&&!pointerLocked&&!matchMedia('(pointer:coarse)').matches)renderer.domElement.requestPointerLock?.()});
@@ -79,10 +104,26 @@ function init(){
  document.querySelectorAll('.spell').forEach(b=>b.onclick=()=>cast(+b.dataset.slot));
  setupTouch();animate();
 }
+function updateCreatorPreview(){
+ let race=player.race,className=player.className,name=$('#heroName').value.trim()||'Wanderer',hair=player.hair||'#493126';
+ const raceStyle={Highborne:['#b98a63','Arcane insight'],Wildkin:['#6c8958','Forest stride'],Stonefolk:['#9a7356','Stone resilience'],Tideborn:['#71999a','Tidewalker']};
+ const classStyle={Warden:['#4a7455','Balanced melee'],Arcanist:['#514687','Elemental magic'],Ranger:['#8c6037','Ranged hunter'],Cleric:['#b6a54d','Healing light']};
+ let p=$('#heroPreview');p.style.setProperty('--skin',raceStyle[race][0]);p.style.setProperty('--hair',hair);p.style.setProperty('--robe',classStyle[className][0]);
+ $('#previewName').textContent=name;$('#previewRaceClass').textContent=race+' · '+className;$('#previewDetails small').textContent=raceStyle[race][1]+' · '+classStyle[className][1];
+}
+function applyHero(){
+ const styles={Highborne:[0xb98a63,0x4a7455,1,8],Wildkin:[0x6c8958,0x345a3d,1.08,4],Stonefolk:[0x9a7356,0x71533e,.9,18],Tideborn:[0x71999a,0x386b78,1,6]};let s=styles[player.race]||styles.Highborne;
+ heroMesh.scale.setScalar(s[2]);heroMesh.children[1].material.color.setHex(s[0]);
+ if(heroMesh.userData.hairMesh)heroMesh.userData.hairMesh.material.color.set(player.hair||'#493126');if(heroMesh.userData.braidMesh)heroMesh.userData.braidMesh.material.color.set(player.hair||'#493126');
+ const classes={Warden:[0x4a7455,120,'Steel and spell, one with the wilds'],Arcanist:[0x514687,100,'Master the elements'],Ranger:[0x8c6037,110,'Strike from beyond the foe'],Cleric:[0xb6a54d,145,'Carry the light into darkness']};let c=classes[player.className]||classes.Warden;heroMesh.children[0].material.color.setHex(c[0]);player.maxHp=c[1]+(player.race==='Stonefolk'?20:0)+(player.race==='Tideborn'?10:0);player.hp=player.maxHp;player.raceBonus=s[3];
+ $('#questLine').textContent=c[2]+' · '+player.race+' '+player.className;
+}
 function mat(c,rough=1){return new THREE.MeshStandardMaterial({color:c,roughness:rough})}
 function box(w,h,d,c){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.castShadow=m.receiveShadow=true;return m}
 function cyl(rt,rb,h,c,seg=8){let m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat(c));m.castShadow=m.receiveShadow=true;return m}
 function buildWorld(){
+ const ocean=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),mat(0x286d78,.35));ocean.rotation.x=-Math.PI/2;ocean.position.y=-1.2;scene.add(ocean);
+ buildContinents();
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260,40,40),mat(0x4f7441));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  // rolling terrain
  for(let i=0;i<800;i++){let x=(Math.random()-.5)*235,z=(Math.random()-.5)*235;if(Math.abs(x)<12&&Math.abs(z-18)<12)continue;let g=cyl(.12,.18,.55+Math.random()*1.1,Math.random()>.5?0x2d5b35:0x3d6b3e,5);g.position.set(x,.3,z);g.rotation.z=(Math.random()-.5)*.15;scene.add(g)}
@@ -100,6 +141,8 @@ function buildWorld(){
  for(let i=0;i<75;i++){let x=(Math.random()-.5)*220,z=(Math.random()-.5)*220;if(Math.abs(x)<25&&Math.abs(z)<25)continue;if(Math.abs(x-42)<12)continue;scene.add(makeTree(x,z,1+Math.random()*.45))}
  // NPCs
  npc(-10,12,'Elowen','Ranger');npc(8,7,'Tharion','Guardian');npc(-3,-6,'Mira','Alchemist');
+ // regional guardians and sub-bosses
+ [[330,-90,'Frostmaw, the Pale King','Boss'],[-390,240,'Ashen Matriarch','Boss'],[590,420,'Tidebreaker','Boss'],[155,-310,'Ruin Captain Vark','Sub-boss'],[-180,410,'The Briar Seer','Sub-boss']].forEach(([x,z,name,type])=>makeEnemy(x,z,type,name));
  // enemies
  for(let i=0;i<12;i++){let x=(Math.random()-.5)*170,z=(Math.random()-.5)*170;if(Math.hypot(x,z)<25)z+=35;makeEnemy(x,z,i%3==0?'Wolf':'Gnoll')}
  // plants
@@ -109,30 +152,37 @@ function makeTree(x,z,s=1){let g=new THREE.Group();let trunk=cyl(.65,.9,5,0x6251
 function buildHouse(x,z,side){let g=new THREE.Group();let base=box(12,6,10,0x8a7958);base.position.y=3;g.add(base);let roof=cyl(0,8,5,0x493a2b,4);roof.position.set(0,7.5,0);roof.scale.z=.8;roof.rotation.y=Math.PI/4;g.add(roof);let door=box(2.2,4,.2,0x3b2a1d);door.position.set(0,2.1,5.1);g.add(door);g.position.set(x,0,z);g.rotation.y=side<0?.35:-.35;scene.add(g)}
 function buildTower(x,z){let g=new THREE.Group();let base=cyl(5,6,14,0x77715f,8);base.position.y=7;g.add(base);let roof=cyl(0,7,6,0x4a4a42,8);roof.position.y=16;g.add(roof);g.position.set(x,0,z);scene.add(g)}
 function npc(x,z,name,role){let g=makeHumanoid(0x4a7455,0x8e6948);g.position.set(x,0,z);g.userData={npc:true,name,role};g.traverse(o=>o.userData.npc=true);scene.add(g);npcs.push(g)}
-function makeHumanoid(body=0x754b3b,skin=0xb98a63){let g=new THREE.Group();let torso=box(2,3,1.2,body);torso.position.y=4;g.add(torso);let head=cyl(.7,.8,1.4,skin,8);head.position.y=6.4;g.add(head);[-1,1].forEach(s=>{let arm=cyl(.25,.3,2.7,skin,6);arm.position.set(s*1.35,4.1,0);arm.rotation.z=s*.12;g.add(arm);let leg=cyl(.35,.42,2.8,0x3a342e,6);leg.position.set(s*.55,1.3,0);g.add(leg)});g.traverse(o=>o.castShadow=o.receiveShadow=true);return g}
-function makeEnemy(x,z,type){let g=type=='Wolf'?makeWolf():makeGnoll();g.position.set(x,0,z);g.userData={enemy:true,type,hp:type=='Wolf'?55:75,maxHp:type=='Wolf'?55:75,homeX:x,homeZ:z,alive:true,hit:0,pace:Math.random()*6};scene.add(g);enemies.push(g)}
+function makeHumanoid(body=0x754b3b,skin=0xb98a63){let g=new THREE.Group();let torso=box(2,3,1.2,body);torso.position.y=4;g.add(torso);let head=cyl(.7,.8,1.4,skin,8);head.position.y=6.4;g.add(head);let hair=cyl(0,.78,.58,0x493126,8);hair.position.y=7.04;g.add(hair);let braid=cyl(.12,.27,1.15,0x493126,6);braid.position.set(0,6.05,-.55);g.add(braid);g.userData.hairMesh=hair;g.userData.braidMesh=braid;[-1,1].forEach(s=>{let arm=cyl(.25,.3,2.7,skin,6);arm.position.set(s*1.35,4.1,0);arm.rotation.z=s*.12;g.add(arm);let leg=cyl(.35,.42,2.8,0x3a342e,6);leg.position.set(s*.55,1.3,0);g.add(leg)});g.traverse(o=>o.castShadow=o.receiveShadow=true);return g}
+function makeEnemy(x,z,type,name){let boss=type==='Boss'||type==='Sub-boss';let g=type==='Wolf'?makeWolf():makeGnoll();g.position.set(x,0,z);if(boss){g.scale.multiplyScalar(type==='Boss'?2.8:1.8);let crown=cyl(.12,.9,1.8,type==='Boss'?0x9d382e:0x82613c,6);crown.position.y=8;g.add(crown)}let hp=type==='Boss'?900:type==='Sub-boss'?360:type==='Wolf'?55:75;g.userData={enemy:true,type,name:name||type,hp,maxHp:hp,homeX:x,homeZ:z,alive:true,hit:0,pace:Math.random()*6,boss};scene.add(g);enemies.push(g)}
+function buildContinents(){
+ const realms=[{x:360,z:-70,rx:210,rz:150,c:0x718750,n:38},{x:-390,z:210,rx:190,rz:230,c:0x777c68,n:42},{x:590,z:390,rx:170,rz:145,c:0x53877c,n:35},{x:110,z:-490,rx:240,rz:125,c:0x8d7954,n:39},{x:-540,z:-420,rx:125,rz:170,c:0x71895c,n:28}];
+ realms.forEach((r,k)=>{let shape=new THREE.Shape();for(let i=0;i<18;i++){let a=i/18*Math.PI*2,noise=.82+Math.sin(i*4.3+k)*.11+Math.cos(i*2.1+k)*.07,x=Math.cos(a)*r.rx*noise,z=Math.sin(a)*r.rz*noise;i?shape.lineTo(x,z):shape.moveTo(x,z)}shape.closePath();let land=new THREE.Mesh(new THREE.ShapeGeometry(shape),mat(r.c));land.rotation.x=-Math.PI/2;land.position.set(r.x,.01,r.z);land.receiveShadow=true;scene.add(land);for(let i=0;i<r.n;i++){let a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random())*.78,x=r.x+Math.cos(a)*r.rx*rr,z=r.z+Math.sin(a)*r.rz*rr;if(k===0&&i%4===0){let rock=cyl(10,20,30,0x657365,6);rock.position.set(x,13,z);scene.add(rock)}else scene.add(makeTree(x,z,.8+Math.random()*.8))}});
+ // small navigable island chain
+ [[-160,70],[-115,48],[-72,32],[280,80],[315,117],[335,153],[430,-360],[473,-335],[-300,-90],[-337,-60]].forEach(([x,z],i)=>{let island=cyl(18+Math.random()*15,24+Math.random()*20,2, i%2?0x63804e:0x7e8a5b,8);island.position.set(x,0,z);scene.add(island);for(let j=0;j<3;j++)scene.add(makeTree(x+(Math.random()-.5)*24,z+(Math.random()-.5)*24,.7+Math.random()*.5))});
+}
 function makeWolf(){let g=new THREE.Group();let body=cyl(.9,.9,3.2,0x776f62,7);body.rotation.x=Math.PI/2;body.position.y=1.8;g.add(body);let head=cyl(.65,.85,1.3,0x8a8171,7);head.position.set(0,2.2,1.8);head.rotation.x=Math.PI/2;g.add(head);[-.7,.7].forEach(s=>[-1,1].forEach(t=>{let leg=cyl(.18,.22,1.7,0x5e594f,6);leg.position.set(s,1,t*1);g.add(leg)}));g.traverse(o=>o.castShadow=true);return g}
 function makeGnoll(){let g=makeHumanoid(0x6a4f28,0x776f48);let cloak=cyl(0,1.6,3.4,0x4c3820,6);cloak.position.set(0,4,.2);g.add(cloak);g.scale.setScalar(.85);return g}
 function makePlant(x,z){let g=new THREE.Group();for(let i=0;i<4;i++){let l=cyl(.04,.12,.9,0x78a95f,5);l.position.set((Math.random()-.5)*.7,.45,(Math.random()-.5)*.7);l.rotation.z=(Math.random()-.5)*.8;l.rotation.x=(Math.random()-.5)*.8;g.add(l)}let bloom=cyl(.18,.04,.25,0x78d5e3,6);bloom.position.y=.95;g.add(bloom);g.position.set(x,0,z);g.userData={plant:true,taken:false};scene.add(g);return g}
 function cast(slot){if(!started)return;let now=performance.now()/1000;if(cooldowns[slot]&&now<cooldowns[slot])return;cooldowns[slot]=now+(slot==3?1.2:slot==4?2:slot==5?5:.8);let el=document.querySelector(`[data-slot="${slot}"]`);el.classList.add('cool');setTimeout(()=>el.classList.remove('cool'),(cooldowns[slot]-now)*1000);
- if(slot==5){if(player.hp<player.maxHp){player.hp=Math.min(player.maxHp,player.hp+28);toast('Healing touch');}}else if(slot==3||slot==4){launchSpell(slot)}else{let nearest=nearestEnemy(5);if(nearest&&slot==1)damageEnemy(nearest,slot==1?24:18);else if(slot==2){let n=nearestEnemy(55);if(n)shoot(n)}}
+ let war=(player.className==='Warden'?6:0),hunter=(player.className==='Ranger'?8:0),cleric=(player.className==='Cleric'?10:0);
+ if(slot==5){let heal=28+cleric+(player.race==='Tideborn'?8:0);if(player.hp<player.maxHp){player.hp=Math.min(player.maxHp,player.hp+heal);toast(player.className==='Cleric'?'Radiant healing':'Healing touch');}}else if(slot==3||slot==4){launchSpell(slot)}else{let nearest=nearestEnemy(slot==1?6:55);if(nearest&&slot==1)damageEnemy(nearest,24+war+(player.race==='Stonefolk'?8:0));else if(slot==2&&nearest)shoot(nearest,hunter)}
 }
 function launchSpell(slot){let dir=new THREE.Vector3(Math.sin(player.rot),0,-Math.cos(player.rot));let ball=new THREE.Mesh(new THREE.SphereGeometry(.28,8,8),mat(slot==3?0xff7a36:0x77cfff));ball.position.set(player.x,3.2,player.z);ball.userData={v:dir.multiplyScalar(slot==3?20:16),life:2,slot};scene.add(ball);projectiles.push(ball)}
-function shoot(n){let dir=n.position.clone().sub(new THREE.Vector3(player.x,0,player.z)).normalize();let a=new THREE.Mesh(new THREE.ConeGeometry(.12,.8,6),mat(0x5d3d20));a.position.set(player.x,3.2,player.z);a.rotation.x=Math.PI/2;a.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);a.userData={v:dir.multiplyScalar(24),life:2,target:n};scene.add(a);projectiles.push(a)}
-function damageEnemy(e,d){if(!e||!e.userData.alive)return;e.userData.hp-=d;e.userData.hit=.2;if(e.userData.hp<=0){e.userData.alive=false;e.visible=false;player.kill++;if(player.kill>=5)document.querySelector('#q2').textContent='[✓] Hunters in the Pines 5/5';toast(e.userData.type+' slain + XP');player.xp=Math.min(100,player.xp+13)}toast(e.userData.hp>0?'Hit '+d+'!':'Enemy defeated');target=e}
+function shoot(n,bonus=0){if(!n)return;let dir=n.position.clone().sub(new THREE.Vector3(player.x,0,player.z)).normalize();let a=new THREE.Mesh(new THREE.ConeGeometry(.12,.8,6),mat(0x5d3d20));a.position.set(player.x,3.2,player.z);a.rotation.x=Math.PI/2;a.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);a.userData={v:dir.multiplyScalar(24),life:2,target:n,damage:18+bonus+(player.race==='Wildkin'?4:0)};scene.add(a);projectiles.push(a)}
+function damageEnemy(e,d){if(!e||!e.userData.alive)return;e.userData.hp-=d;e.userData.hit=.2;if(e.userData.hp<=0){e.userData.alive=false;e.visible=false;player.kill++;if(e.userData.boss)toast('VICTORY · '+e.userData.name+' defeated · relic earned!');if(player.kill>=5)document.querySelector('#q2').textContent='[✓] Hunters in the Pines 5/5';toast(e.userData.type+' slain + XP');player.xp=Math.min(100,player.xp+13)}toast(e.userData.hp>0?'Hit '+d+'!':'Enemy defeated');target=e}
 function nearestEnemy(range){let best=null,bd=range;for(let e of enemies){if(!e.userData.alive)continue;let d=Math.hypot(e.position.x-player.x,e.position.z-player.z);if(d<bd){bd=d;best=e}}return best}
 function setupTouch(){let mx=0,mz=0,touchMove=$('#touchMove'),stick=$('.stick');touchMove.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});touchMove.addEventListener('touchmove',e=>{e.preventDefault();let r=touchMove.getBoundingClientRect();let t=e.touches[0],bx=r.left+r.width/2,by=r.top+r.height/2;mx=(t.clientX-bx)/46;mz=(t.clientY-by)/46;mx=Math.max(-1,Math.min(1,mx));mz=Math.max(-1,Math.min(1,mz));stick.style.transform=`translate(${mx*20}px,${mz*20}px)`},{passive:false});touchMove.addEventListener('touchend',()=>{mx=mz=0;stick.style.transform=''});
  let last=null;$('#touchLook').addEventListener('touchstart',e=>{last=e.touches[0]},{passive:true});$('#touchLook').addEventListener('touchmove',e=>{e.preventDefault();let t=e.touches[0];if(last){player.rot-=((t.clientX-last.clientX)*.012)}last=t},{passive:false});hud._touch={get mx(){return mx},get mz(){return mz}}}
 function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.05);update(dt);renderer.render(scene,camera)}
 function update(dt){if(started){let f=((keys['w']||keys['arrowup'])?1:0)-((keys['s']||keys['arrowdown'])?1:0);let r=((keys['d']||keys['arrowright'])?1:0)-((keys['a']||keys['arrowleft'])?1:0);
  if(hud._touch){f-=hud._touch.mz;r+=hud._touch.mx}
- let sin=Math.sin(player.rot),cos=Math.cos(player.rot);let speed=keys['shift']?14:9;player.x+=(sin*f+cos*r)*speed*dt;player.z+=(-cos*f+sin*r)*speed*dt;player.x=Math.max(-120,Math.min(120,player.x));player.z=Math.max(-120,Math.min(120,player.z));camera.rotation.set(.08,player.rot,0);camera.position.set(player.x,7.2,player.z+10);camera.lookAt(player.x+Math.sin(player.rot)*18,3,player.z-Math.cos(player.rot)*18);
+ let sin=Math.sin(player.rot),cos=Math.cos(player.rot);let speed=keys['shift']?14:9;player.x+=(sin*f+cos*r)*speed*dt;player.z+=(-cos*f+sin*r)*speed*dt;player.x=Math.max(-1050,Math.min(1050,player.x));player.z=Math.max(-1050,Math.min(1050,player.z));heroMesh.position.set(player.x,0,player.z);heroMesh.rotation.y=player.rot;camera.rotation.set(.08,player.rot,0);camera.position.set(player.x,7.2,player.z+10);camera.lookAt(player.x+Math.sin(player.rot)*18,3,player.z-Math.cos(player.rot)*18);
  }else camera.position.set(30*Math.sin(clock.elapsedTime*.08),7.2,30*Math.cos(clock.elapsedTime*.08)),camera.lookAt(0,3,0);
- enemies.forEach(e=>{if(!e.userData.alive)return;let dx=player.x-e.position.x,dz=player.z-e.position.z,d=Math.hypot(dx,dz);if(d<18){let ux=dx/d,uz=dz/d;e.position.x+=ux*dt*2.3;e.position.z+=uz*dt*2.3;e.lookAt(player.x,0,player.z);if(d<2.2&&e.userData.hit<=0){player.hp-=4;e.userData.hit=.8}}e.userData.hit=Math.max(0,e.userData.hit-dt);e.userData.pace+=dt;if(d>=18){let hx=e.userData.homeX-e.position.x,hz=e.userData.homeZ-e.position.z;if(Math.hypot(hx,hz)>1){e.position.x+=hx*.15*dt;e.position.z+=hz*.15*dt}}});
- for(let i=projectiles.length-1;i>=0;i--){let p=projectiles[i];p.position.addScaledVector(p.userData.v,dt);p.userData.life-=dt;let hit=false;if(p.userData.target&&p.position.distanceTo(p.userData.target.position)<1.8){damageEnemy(p.userData.target,18);hit=true}else for(let e of enemies){if(e.userData.alive&&p.position.distanceTo(e.position)<1.7){damageEnemy(e,p.userData.slot==4?32:26);hit=true;break}}if(hit||p.userData.life<=0){scene.remove(p);projectiles.splice(i,1)}}
+ enemies.forEach(e=>{if(!e.userData.alive)return;let dx=player.x-e.position.x,dz=player.z-e.position.z,d=Math.hypot(dx,dz);let aggro=e.userData.boss?34:18;if(d<aggro){let ux=dx/(d||1),uz=dz/(d||1),pace=e.userData.boss?3.1:2.3;e.position.x+=ux*dt*pace;e.position.z+=uz*dt*pace;e.lookAt(player.x,0,player.z);if(d<(e.userData.boss?4:2.2)&&e.userData.hit<=0){player.hp-=e.userData.boss?16:4;e.userData.hit=e.userData.boss?1.1:.8}}e.userData.hit=Math.max(0,e.userData.hit-dt);e.userData.pace+=dt;if(d>=aggro){let hx=e.userData.homeX-e.position.x,hz=e.userData.homeZ-e.position.z;if(Math.hypot(hx,hz)>1){e.position.x+=hx*.15*dt;e.position.z+=hz*.15*dt}}});
+ for(let i=projectiles.length-1;i>=0;i--){let p=projectiles[i];p.position.addScaledVector(p.userData.v,dt);p.userData.life-=dt;let hit=false;if(p.userData.target&&p.position.distanceTo(p.userData.target.position)<1.8){damageEnemy(p.userData.target,p.userData.damage||18);hit=true}else for(let e of enemies){if(e.userData.alive&&p.position.distanceTo(e.position)<1.7){damageEnemy(e,p.userData.slot==4?32:26);hit=true;break}}if(hit||p.userData.life<=0){scene.remove(p);projectiles.splice(i,1)}}
  plants.forEach(p=>{if(!p.userData.taken&&Math.hypot(p.position.x-player.x,p.position.z-player.z)<1.8){p.userData.taken=true;p.visible=false;player.moon++;document.querySelector('#q1').textContent=`[✓] Gather ${Math.min(player.moon,8)}/8 Moonleaf`;toast(player.moon>=8?'Moonleaf collected!':'Moonleaf gathered');}});
  npcs.forEach(n=>n.lookAt(player.x,0,player.z));
- if(target&&target.userData.alive){$('#targetPanel').style.display='block';$('#targetName').textContent=target.userData.type+' · level '+(target.userData.type=='Wolf'?11:12);$('#targetHp').style.width=(target.userData.hp/target.userData.maxHp*100)+'%';if(Math.hypot(target.position.x-player.x,target.position.z-player.z)>20){target=null}}else $('#targetPanel').style.display='none';
+ if(target&&target.userData.alive){$('#targetPanel').style.display='block';$('#targetName').textContent=(target.userData.name||target.userData.type)+' · '+target.userData.type+' · '+(target.userData.boss?'level 40':target.userData.type=='Wolf'?'level 11':'level 12');$('#targetHp').style.width=(target.userData.hp/target.userData.maxHp*100)+'%';if(Math.hypot(target.position.x-player.x,target.position.z-player.z)>20){target=null}}else $('#targetPanel').style.display='none';
  if(player.hp<=0){player.hp=player.maxHp;player.x=0;player.z=18;toast('You awaken at the vale shrine')}$('#hpFill').style.width=(player.hp/player.maxHp*100)+'%';$('#hpText').textContent=Math.ceil(player.hp)+' / '+player.maxHp;$('#xpFill').style.width=player.xp+'%';drawMini();
 }
 let toastTimer;function toast(s){let t=$('#toast');t.textContent=s;t.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.opacity=0,1800)}
