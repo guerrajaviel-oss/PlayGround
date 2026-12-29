@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Pale Court</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06090d;color:#edf8ff;font-family:Georgia,'Times New Roman',serif;touch-action:none}canvas{display:block;width:100%;height:100%}.grain{position:fixed;inset:0;pointer-events:none;opacity:.11;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}.vignette{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 32px #020407,inset 0 0 24px #020407}.touch{display:none;position:fixed;z-index:5;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));pointer-events:none}.touch>*{pointer-events:auto}.pad{position:absolute;left:18px;bottom:0;width:170px;height:84px}.btn{position:absolute;border:1px solid rgba(220,240,255,.35);background:rgba(9,18,26,.62);color:#d9ecf2;border-radius:50%;font:700 22px Georgia;text-align:center;backdrop-filter:blur(4px);user-select:none}.pad .btn{width:58px;height:58px}.left{left:0;bottom:12px}.right{left:64px;bottom:12px}.jump{right:18px;bottom:12px;width:68px;height:68px}.dash{right:98px;bottom:0;width:58px;height:58px}.slash{right:168px;bottom:24px;width:74px;height:74px}@media(pointer:coarse),(max-width:900px){.touch{display:block}}@media(max-width:600px){.pad{transform:scale(.82);transform-origin:bottom left}.touch .slash{right:108px}.touch .dash{right:56px}.touch .jump{right:10px}}
+</style>
+</head><body>
+<canvas id="game"></canvas><div class="grain"></div><div class="vignette"></div>
+<div class="touch"><div class="pad"><div class="btn left" data-key="ArrowLeft">‹</div><div class="btn right" data-key="ArrowRight">›</div></div><div class="btn slash" data-key="KeyX">S</div><div class="btn dash" data-key="KeyC">D</div><div class="btn jump" data-key="KeyZ">↑</div></div>
+<script src="game.js"></script>
+</body></html>
